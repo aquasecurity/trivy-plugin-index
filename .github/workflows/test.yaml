@@ -12,5 +12,7 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: 'go.mod'
+      - name: Test manifest validation
+        run: go test ./...
       - name: Fetch plugin manifests and generate a list of plugins
         run: go run cmd/crawler/main.go site/data/index.yaml
